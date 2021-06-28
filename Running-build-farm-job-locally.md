@@ -1,0 +1,21 @@
+It is possible to reproduce the job that runs on the build farm by following [these instructions](https://github.com/ros-infrastructure/ros_buildfarm/blob/master/doc/jobs/prerelease_jobs.rst#run-for-custom-repositories). Find below a summary of the steps taken for doing so:
+
+```bash
+# setup environment
+sudo apt update && sudo apt install python3 python3-all python3-pip python3-venv
+mkdir /tmp/deploy_ros_buildfarm
+cd /tmp/deploy_ros_buildfarm
+python3 -m venv venv
+. venv/bin/activate
+pip3 install empy
+pip3 install jenkinsapi
+pip3 install rosdistro
+pip3 install ros_buildfarm
+
+# run the prerelease job
+mkdir /tmp/prerelease_job
+generate_prerelease_script.py https://raw.githubusercontent.com/ros2/ros_buildfarm_config/ros2/index.yaml foxy default ubuntu focal amd64 ros_amr_interop  --output-dir /tmp/prerelease_job --custom-repo ros_amr_interop:git:https://github.com/leandropineda/ros_amr_interop.git:fix-build
+./prerelease.sh
+```
+
+Please note I used the `--custom-repo` parameter to use the code on a forked repository. This is useful for iterating quickly and might be included as part of CI workflow in the future
