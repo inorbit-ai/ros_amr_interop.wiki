@@ -20,3 +20,5 @@ cd /tmp/prerelease_job
 ```
 
 Please note I used the `--custom-repo` parameter to use the code on a forked repository. This is useful for iterating quickly and might be included as part of CI workflow in the future
+
+Useful command: `cd ws/src/ros_amr_interop/ && git pull && cd ../../../ && ./prerelease.sh`
