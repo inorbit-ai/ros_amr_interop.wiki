@@ -15,7 +15,11 @@ pip3 install git+https://github.com/ros-infrastructure/ros_buildfarm.git@master
 
 # run the prerelease job
 mkdir /tmp/prerelease_job
-generate_prerelease_script.py https://raw.githubusercontent.com/ros2/ros_buildfarm_config/ros2/index.yaml foxy default ubuntu focal amd64 ros_amr_interop  --output-dir /tmp/prerelease_job --custom-repo ros_amr_interop:git:https://github.com/leandropineda/ros_amr_interop.git:<BRANCH_NAME>
+generate_prerelease_script.py \
+    https://raw.githubusercontent.com/ros2/ros_buildfarm_config/ros2/index.yaml \
+    galactic default ubuntu focal amd64 ros_amr_interop \
+    --output-dir /tmp/prerelease_job \
+    --custom-repo ros_amr_interop:git:https://github.com/<FORKED_REPOSITORY>/ros_amr_interop.git:<BRANCH_NAME>
 cd /tmp/prerelease_job
 ./prerelease.sh
 ```
