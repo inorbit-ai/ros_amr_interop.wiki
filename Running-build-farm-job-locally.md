@@ -29,7 +29,7 @@ generate_devel_script.py \
     https://raw.githubusercontent.com/ros2/ros_buildfarm_config/ros2/index.yaml \
     galactic default ros_amr_interop ubuntu focal amd64 > /tmp/devel_job/devel_job_galactic_ros_amr_interop.sh
 cd /tmp/devel_job
-sh devel_job_galactic_ros_amr_interop.sh
+./devel_job_galactic_ros_amr_interop.sh
 ```
 
 Please note I used the `--custom-repo` parameter to use the code on a forked repository. This is useful for iterating quickly and might be included as part of CI workflow in the future
