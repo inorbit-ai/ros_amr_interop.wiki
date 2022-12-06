@@ -22,6 +22,14 @@ generate_prerelease_script.py \
     --custom-repo ros_amr_interop:git:https://github.com/<FORKED_REPOSITORY>/ros_amr_interop.git:<BRANCH_NAME>
 cd /tmp/prerelease_job
 ./prerelease.sh
+
+# run the devel job
+mkdir /tmp/devel_job
+generate_devel_script.py \
+    https://raw.githubusercontent.com/ros2/ros_buildfarm_config/ros2/index.yaml \
+    galactic default ros_amr_interop ubuntu focal amd64 > /tmp/devel_job/devel_job_galactic_ros_amr_interop.sh
+cd /tmp/devel_job
+sh devel_job_galactic_ros_amr_interop.sh
 ```
 
 Please note I used the `--custom-repo` parameter to use the code on a forked repository. This is useful for iterating quickly and might be included as part of CI workflow in the future
